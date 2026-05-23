@@ -7,75 +7,130 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Course Materials Assistant</title>
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Course Materials Assistant</h1>
-            <p class="subtitle">Ask questions about courses, instructors, and content</p>
-        </header>
+    <div class="app-wrapper">
 
-        <div class="main-content">
-            <!-- Left Sidebar -->
-            <aside class="sidebar">
-                <!-- Course Stats -->
-                <div class="sidebar-section">
-                    <details class="stats-collapsible">
-                        <summary class="stats-header">Courses</summary>
-                        <div class="course-stats" id="courseStats">
-                            <div class="stat-item">
-                                <span class="stat-label">Number of courses:</span>
-                                <span class="stat-value" id="totalCourses">-</span>
-                            </div>
-                            <div class="stat-item">
-                                <div class="course-titles" id="courseTitles">
-                                    <span class="loading">Loading...</span>
-                                </div>
-                            </div>
-                        </div>
-                    </details>
-                </div>
+        <!-- Marquee strip -->
+        <div class="marquee-strip" aria-hidden="true">
+            <div class="marquee-content">
+                <span>★ COURSE ASSISTANT</span>
+                <span>★ RAG POWERED</span>
+                <span>★ ASK ANYTHING</span>
+                <span>★ AI ENABLED</span>
+                <span>★ CLAUDE AI</span>
+                <span>★ COURSE ASSISTANT</span>
+                <span>★ RAG POWERED</span>
+                <span>★ ASK ANYTHING</span>
+                <span>★ AI ENABLED</span>
+                <span>★ CLAUDE AI</span>
+                <span>★ COURSE ASSISTANT</span>
+                <span>★ RAG POWERED</span>
+                <span>★ ASK ANYTHING</span>
+                <span>★ AI ENABLED</span>
+                <span>★ CLAUDE AI</span>
+                <span>★ COURSE ASSISTANT</span>
+                <span>★ RAG POWERED</span>
+                <span>★ ASK ANYTHING</span>
+                <span>★ AI ENABLED</span>
+                <span>★ CLAUDE AI</span>
+            </div>
+        </div>
 
-                <!-- Suggested Questions -->
-                <div class="sidebar-section">
-                    <details class="suggested-collapsible">
-                        <summary class="suggested-header">Try asking:</summary>
-                        <div class="suggested-items">
-                            <button class="suggested-item" data-question="What is the outline of the &quot;MCP: Build Rich-Context AI Apps with Anthropic&quot; course?">Outline of a course</button>
-                            <button class="suggested-item" data-question="Are there any courses that include a Chatbot implementation?">Courses about Chatbot</button>
-                            <button class="suggested-item" data-question="Are there any courses that explain what RAG is?">Courses explaining RAG</button>
-                            <button class="suggested-item" data-question="What was covered in lesson 5 of the MCP course?">Details of a course's lesson</button>
-                        </div>
-                    </details>
-                </div>
-            </aside>
+        <div class="container">
 
-            <!-- Main Chat Area -->
-            <main class="chat-main">
-                <div class="chat-container">
-                    <div id="chatMessages" class="chat-messages"></div>
-                    <div class="chat-input-container">
-                        <input 
-                            type="text" 
-                            id="chatInput" 
-                            placeholder="Ask about courses, lessons, or specific content..."
-                            autocomplete="off"
-                        >
-                        <button id="sendButton">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="22" y1="2" x2="11" y2="13"></line>
-                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                            </svg>
-                        </button>
+            <header>
+                <div class="header-inner">
+                    <div class="header-logo">
+                        <span class="logo-star">★</span>
+                        <span class="logo-text">RAG</span>
+                    </div>
+                    <div class="header-title-wrap">
+                        <h1 class="header-title">
+                            Course Materials
+                            <span class="title-accent">Assistant</span>
+                        </h1>
+                        <p class="subtitle">ASK QUESTIONS ABOUT COURSES, LESSONS &amp; CONTENT</p>
+                    </div>
+                    <div class="header-badge" aria-hidden="true">
+                        <span>AI</span><br><span>POWERED</span>
                     </div>
                 </div>
-            </main>
+            </header>
+
+            <div class="main-content">
+
+                <!-- Left Sidebar -->
+                <aside class="sidebar">
+
+                    <div class="sidebar-section">
+                        <details class="stats-collapsible" open>
+                            <summary class="stats-header">COURSES</summary>
+                            <div class="course-stats" id="courseStats">
+                                <div class="stat-item stat-item--count">
+                                    <span class="stat-label">TOTAL COURSES</span>
+                                    <span class="stat-value" id="totalCourses">—</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">AVAILABLE</span>
+                                    <div class="course-titles" id="courseTitles">
+                                        <span class="loading-text">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <details class="suggested-collapsible" open>
+                            <summary class="suggested-header">TRY ASKING:</summary>
+                            <div class="suggested-items">
+                                <button class="suggested-item" data-question="What is the outline of the &quot;MCP: Build Rich-Context AI Apps with Anthropic&quot; course?">Outline of a course</button>
+                                <button class="suggested-item" data-question="Are there any courses that include a Chatbot implementation?">Courses about Chatbot</button>
+                                <button class="suggested-item" data-question="Are there any courses that explain what RAG is?">Courses explaining RAG</button>
+                                <button class="suggested-item" data-question="What was covered in lesson 5 of the MCP course?">Details of a lesson</button>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="sidebar-deco" aria-hidden="true">
+                        <span class="deco-star">★</span>
+                        <div class="deco-text">POWERED BY<br>CLAUDE AI</div>
+                    </div>
+
+                </aside>
+
+                <!-- Main Chat Area -->
+                <main class="chat-main">
+                    <div class="chat-container">
+                        <div id="chatMessages" class="chat-messages"></div>
+                        <div class="chat-input-container">
+                            <input
+                                type="text"
+                                id="chatInput"
+                                placeholder="ASK ABOUT COURSES, LESSONS, OR CONTENT..."
+                                autocomplete="off"
+                                aria-label="Chat input"
+                            >
+                            <button id="sendButton" aria-label="Send message">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </main>
+
+            </div>
         </div>
     </div>
 
-
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=10"></script>
 </body>
 </html>
